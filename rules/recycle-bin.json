@@ -1,0 +1,12 @@
+{
+  "id": "recycle-bin",
+  "title": "Recycle Bin",
+  "description": "Files in your Recycle Bin.",
+  "glyph": "trash",
+  "category": "system",
+  "safety": "safe",
+  "action": "empty-recycle-bin",
+  "scanner": "recycle-bin",
+  "requiresAdmin": false,
+  "enabledByDefault": true
+}

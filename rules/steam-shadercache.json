@@ -1,0 +1,16 @@
+{
+  "id": "steam-shadercache",
+  "title": "Steam shader cache",
+  "description": "Pre-built shaders Steam keeps per game. Steam rebuilds them on next launch, with a short stutter the first time.",
+  "glyph": "gpu",
+  "category": "system",
+  "safety": "safe",
+  "action": "delete-files",
+  "scanner": "steam-shadercache",
+  "filters": {},
+  "appsToClose": [
+    { "process": "steam", "name": "Steam" }
+  ],
+  "requiresAdmin": false,
+  "enabledByDefault": true
+}

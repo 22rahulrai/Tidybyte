@@ -1,0 +1,13 @@
+{
+  "id": "old-installers",
+  "title": "Old installers",
+  "description": "Installer files sitting in Downloads for a week or more.",
+  "glyph": "installer",
+  "category": "leftover",
+  "safety": "review",
+  "action": "delete-files",
+  "scanner": "installer-detection",
+  "filters": { "minAgeDays": 7 },
+  "requiresAdmin": false,
+  "enabledByDefault": true
+}

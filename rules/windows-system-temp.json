@@ -1,0 +1,15 @@
+{
+  "id": "windows-system-temp",
+  "title": "System temporary files",
+  "description": "Windows temp folder. Some entries are owned by other processes; admin needed to clear them.",
+  "glyph": "temp",
+  "category": "system",
+  "safety": "safe",
+  "action": "delete-files",
+  "paths": [
+    { "base": "env:WINDIR", "glob": "Temp/**/*" }
+  ],
+  "filters": { "minAgeDays": 1, "skipExtensions": [".log"] },
+  "requiresAdmin": true,
+  "enabledByDefault": true
+}

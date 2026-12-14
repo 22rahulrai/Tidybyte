@@ -1,0 +1,24 @@
+{
+  "id": "gpu-shaders",
+  "title": "GPU shader caches",
+  "description": "DirectX, NVIDIA, AMD, Intel and Steam shader caches.",
+  "glyph": "gpu",
+  "category": "system",
+  "safety": "safe",
+  "action": "delete-files",
+  "paths": [
+    { "base": "env:LOCALAPPDATA", "glob": "D3DSCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "NVIDIA/DXCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "NVIDIA/GLCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "NVIDIA Corporation/NV_Cache/**/*" },
+    { "base": "env:PROGRAMDATA",  "glob": "NVIDIA Corporation/NV_Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "AMD/DxCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "AMD/DxcCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "AMD/GLCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "AMD/VkCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Intel/ShaderCache/**/*" }
+  ],
+  "filters": {},
+  "requiresAdmin": false,
+  "enabledByDefault": true
+}

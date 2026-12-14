@@ -1,0 +1,16 @@
+{
+  "id": "hibernation",
+  "title": "Hibernation file",
+  "description": "A hidden file Windows keeps for Hibernate and Fast Startup, about the size of part of your memory. If you never hibernate, turning it off gives the space back.",
+  "glyph": "power",
+  "category": "system",
+  "safety": "review",
+  "action": "hibernation-off",
+  "scanner": "hibernation",
+  "button": {
+    "label": "Turn off hibernation",
+    "note": "Windows asks for admin once and deletes the file itself. Fast Startup turns off too. To undo, run powercfg /h on as admin."
+  },
+  "requiresAdmin": false,
+  "enabledByDefault": true
+}

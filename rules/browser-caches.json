@@ -1,0 +1,72 @@
+{
+  "id": "browser-caches",
+  "title": "Browser cache",
+  "description": "Saved copies of websites — Chrome, Edge, Brave, Vivaldi, Chromium, Firefox, Opera.",
+  "glyph": "browser",
+  "category": "browser",
+  "safety": "safe",
+  "action": "delete-files",
+  "paths": [
+    { "base": "env:LOCALAPPDATA", "glob": "Google/Chrome/User Data/ShaderCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Google/Chrome/User Data/GrShaderCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Google/Chrome/User Data/GraphiteDawnCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Google/Chrome/User Data/Default/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Google/Chrome/User Data/Default/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Google/Chrome/User Data/Default/GPUCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Google/Chrome/User Data/Guest Profile/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Google/Chrome/User Data/Guest Profile/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Google/Chrome/User Data/Guest Profile/GPUCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Google/Chrome/User Data/Profile */Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Google/Chrome/User Data/Profile */Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Google/Chrome/User Data/Profile */GPUCache/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "Microsoft/Edge/User Data/ShaderCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Microsoft/Edge/User Data/GrShaderCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Microsoft/Edge/User Data/GraphiteDawnCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Microsoft/Edge/User Data/Default/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Microsoft/Edge/User Data/Default/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Microsoft/Edge/User Data/Default/GPUCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Microsoft/Edge/User Data/Guest Profile/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Microsoft/Edge/User Data/Guest Profile/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Microsoft/Edge/User Data/Guest Profile/GPUCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Microsoft/Edge/User Data/Profile */Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Microsoft/Edge/User Data/Profile */Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Microsoft/Edge/User Data/Profile */GPUCache/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "BraveSoftware/Brave-Browser/User Data/ShaderCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "BraveSoftware/Brave-Browser/User Data/GrShaderCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "BraveSoftware/Brave-Browser/User Data/GraphiteDawnCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "BraveSoftware/Brave-Browser/User Data/Default/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "BraveSoftware/Brave-Browser/User Data/Default/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "BraveSoftware/Brave-Browser/User Data/Default/GPUCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "BraveSoftware/Brave-Browser/User Data/Profile */Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "BraveSoftware/Brave-Browser/User Data/Profile */Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "BraveSoftware/Brave-Browser/User Data/Profile */GPUCache/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "Vivaldi/User Data/ShaderCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Vivaldi/User Data/Default/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Vivaldi/User Data/Default/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Vivaldi/User Data/Default/GPUCache/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "Chromium/User Data/ShaderCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Chromium/User Data/Default/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Chromium/User Data/Default/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Chromium/User Data/Default/GPUCache/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "Mozilla/Firefox/Profiles/*/cache2/**/*" },
+
+    { "base": "env:APPDATA",      "glob": "Opera Software/Opera Stable/Cache/**/*" },
+    { "base": "env:APPDATA",      "glob": "Opera Software/Opera GX Stable/Cache/**/*" }
+  ],
+  "filters": {},
+  "appsToClose": [
+    { "process": "chrome", "name": "Chrome" },
+    { "process": "msedge", "name": "Edge" },
+    { "process": "firefox", "name": "Firefox" },
+    { "process": "brave", "name": "Brave" },
+    { "process": "opera", "name": "Opera" },
+    { "process": "vivaldi", "name": "Vivaldi" }
+  ],
+  "requiresAdmin": false,
+  "enabledByDefault": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "windows-user-temp",
+  "title": "Your temporary files",
+  "description": "Items Windows and apps park in your user temp folder.",
+  "glyph": "temp",
+  "category": "system",
+  "safety": "safe",
+  "action": "delete-files",
+  "paths": [
+    { "base": "env:TEMP", "glob": "**/*" }
+  ],
+  "filters": { "minAgeDays": 1, "skipExtensions": [".log"] },
+  "requiresAdmin": false,
+  "enabledByDefault": true
+}

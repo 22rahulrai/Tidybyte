@@ -1,0 +1,94 @@
+{
+  "id": "app-caches",
+  "title": "App caches",
+  "description": "Cached data from Discord, Slack, Teams, Spotify, Epic, VS Code, launchers and package managers. Rebuilt on their own.",
+  "glyph": "cache",
+  "category": "apps",
+  "safety": "safe",
+  "action": "delete-files",
+  "paths": [
+    { "base": "env:APPDATA",      "glob": "discord/Cache/**/*" },
+    { "base": "env:APPDATA",      "glob": "discord/Code Cache/**/*" },
+    { "base": "env:APPDATA",      "glob": "discord/GPUCache/**/*" },
+    { "base": "env:APPDATA",      "glob": "discordptb/Cache/**/*" },
+    { "base": "env:APPDATA",      "glob": "discordptb/Code Cache/**/*" },
+    { "base": "env:APPDATA",      "glob": "discordptb/GPUCache/**/*" },
+    { "base": "env:APPDATA",      "glob": "discordcanary/Cache/**/*" },
+    { "base": "env:APPDATA",      "glob": "discordcanary/Code Cache/**/*" },
+    { "base": "env:APPDATA",      "glob": "discordcanary/GPUCache/**/*" },
+
+    { "base": "env:APPDATA",      "glob": "Slack/Cache/**/*" },
+    { "base": "env:APPDATA",      "glob": "Slack/Code Cache/**/*" },
+    { "base": "env:APPDATA",      "glob": "Slack/GPUCache/**/*" },
+
+    { "base": "env:APPDATA",      "glob": "Microsoft/Teams/Cache/**/*" },
+    { "base": "env:APPDATA",      "glob": "Microsoft/Teams/Code Cache/**/*" },
+    { "base": "env:APPDATA",      "glob": "Microsoft/Teams/GPUCache/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "Packages/MSTeams_8wekyb3d8bbwe/LocalCache/Microsoft/MSTeams/EBWebView/Default/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Packages/MSTeams_8wekyb3d8bbwe/LocalCache/Microsoft/MSTeams/EBWebView/Default/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Packages/MSTeams_8wekyb3d8bbwe/LocalCache/Microsoft/MSTeams/EBWebView/Default/GPUCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Packages/MSTeams_8wekyb3d8bbwe/LocalCache/Microsoft/MSTeams/EBWebView/WV2Profile*/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Packages/MSTeams_8wekyb3d8bbwe/LocalCache/Microsoft/MSTeams/EBWebView/WV2Profile*/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Packages/MSTeams_8wekyb3d8bbwe/LocalCache/Microsoft/MSTeams/EBWebView/WV2Profile*/GPUCache/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "Spotify/Browser/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Spotify/Browser/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Spotify/Browser/GPUCache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Spotify/Data/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Packages/SpotifyAB.SpotifyMusic_zpdnekdrzrea0/LocalCache/Spotify/Data/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "EpicGamesLauncher/Saved/webcache*/**/*" },
+
+    { "base": "env:APPDATA",      "glob": "Code/Cache/**/*" },
+    { "base": "env:APPDATA",      "glob": "Code/Code Cache/**/*" },
+    { "base": "env:APPDATA",      "glob": "Code/GPUCache/**/*" },
+    { "base": "env:APPDATA",      "glob": "Code/CachedData/**/*" },
+    { "base": "env:APPDATA",      "glob": "Code/CachedExtensionVSIXs/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "Steam/htmlcache/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "Battle.net/**/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Battle.net/**/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Battle.net/**/GPUCache/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "Electronic Arts/EA Desktop/**/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Electronic Arts/EA Desktop/**/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Electronic Arts/EA Desktop/**/GPUCache/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "Ubisoft Game Launcher/**/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Ubisoft Game Launcher/**/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Ubisoft Game Launcher/**/GPUCache/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "Riot Games/Riot Client/**/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Riot Games/Riot Client/**/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Riot Games/Riot Client/**/GPUCache/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "GOG.com/Galaxy/**/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "GOG.com/Galaxy/**/Code Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "GOG.com/Galaxy/**/GPUCache/**/*" },
+
+    { "base": "env:LOCALAPPDATA", "glob": "npm-cache/_cacache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "pip/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Yarn/Cache/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "NuGet/v3-cache/**/*" }
+  ],
+  "filters": {},
+  "appsToClose": [
+    { "process": "Discord", "name": "Discord" },
+    { "process": "slack", "name": "Slack" },
+    { "process": "Code", "name": "VS Code" },
+    { "process": "Teams", "name": "Teams" },
+    { "process": "ms-teams", "name": "Teams" },
+    { "process": "Spotify", "name": "Spotify" },
+    { "process": "EpicGamesLauncher", "name": "Epic Games Launcher" },
+    { "process": "steamwebhelper", "name": "Steam" },
+    { "process": "Battle.net", "name": "Battle.net" },
+    { "process": "EADesktop", "name": "EA app" },
+    { "process": "upc", "name": "Ubisoft Connect" },
+    { "process": "RiotClientServices", "name": "Riot Client" },
+    { "process": "GalaxyClient", "name": "GOG Galaxy" }
+  ],
+  "requiresAdmin": false,
+  "enabledByDefault": true
+}

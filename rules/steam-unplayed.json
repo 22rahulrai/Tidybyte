@@ -1,0 +1,13 @@
+{
+  "id": "steam-unplayed",
+  "title": "Steam games you don't play",
+  "description": "Installed Steam games not launched in 90+ days.",
+  "glyph": "game",
+  "category": "games",
+  "safety": "review",
+  "action": "steam-uninstall",
+  "scanner": "steam-unplayed",
+  "filters": { "minAgeDays": 90 },
+  "requiresAdmin": false,
+  "enabledByDefault": false
+}

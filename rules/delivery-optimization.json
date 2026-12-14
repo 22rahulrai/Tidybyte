@@ -1,0 +1,15 @@
+{
+  "id": "delivery-optimization",
+  "title": "Delivery Optimization cache",
+  "description": "Peer-cached Windows update bytes Windows shares with other PCs on your network.",
+  "glyph": "cache",
+  "category": "system",
+  "safety": "safe",
+  "action": "delete-files",
+  "paths": [
+    { "base": "env:WINDIR", "glob": "ServiceProfiles/NetworkService/AppData/Local/Microsoft/Windows/DeliveryOptimization/Cache/**/*" }
+  ],
+  "filters": {},
+  "requiresAdmin": true,
+  "enabledByDefault": true
+}

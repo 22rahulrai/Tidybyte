@@ -1,0 +1,46 @@
+<UserControl x:Class="Tidybyte.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Tidybyte.Views"
+             xmlns:platform="clr-namespace:Tidybyte.Platform">
+    <ScrollViewer Background="{DynamicResource BgBaseBrush}" Padding="40,34">
+        <StackPanel MaxWidth="700" HorizontalAlignment="Left">
+            <TextBlock Style="{StaticResource H1}" Text="Settings" Margin="0,0,0,12" />
+            <!-- v2: Theme card goes here. See docs/v2-theme-option.md -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource H2}" Text="Cleaning" />
+                    <CheckBox Margin="0,8,0,0" Click="Persist"
+                              IsChecked="{Binding RecycleReviewItems}"
+                              Content="Send &quot;your call&quot; items to the Recycle Bin instead of deleting them" />
+                    <TextBlock Style="{StaticResource MutedText}" Margin="24,4,0,0" TextWrapping="Wrap"
+                               Text="Covers old installers, big downloads and leftover app folders, so you can restore them if you change your mind. Caches and temp files are always deleted." />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource H2}" Text="Data folder" />
+                        <TextBlock Style="{StaticResource MutedText}" Margin="0,2,0,0" TextWrapping="Wrap"
+                                   Text="Where Tidybyte keeps settings.json." />
+                        <TextBlock Text="{x:Static platform:Env.TidybyteData}" Margin="0,6,0,0" FontSize="13"
+                                   TextTrimming="CharacterEllipsis" ToolTip="{x:Static platform:Env.TidybyteData}" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Click="OpenDataFolder" VerticalAlignment="Center" Margin="16,0,0,0"
+                            Padding="14,8" ToolTip="Open in File Explorer">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource GlyphFolder}" Width="15" Height="15" Stretch="Uniform"
+                                  StrokeThickness="1.7" StrokeLineJoin="Round"
+                                  Stroke="{DynamicResource FgPrimaryBrush}" />
+                            <TextBlock Text="Open folder" Margin="8,0,0,0" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

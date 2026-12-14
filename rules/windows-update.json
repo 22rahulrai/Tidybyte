@@ -1,0 +1,15 @@
+{
+  "id": "windows-update",
+  "title": "Windows Update leftovers",
+  "description": "Downloaded update packages Windows keeps after install.",
+  "glyph": "update",
+  "category": "system",
+  "safety": "safe",
+  "action": "delete-files",
+  "paths": [
+    { "base": "env:WINDIR", "glob": "SoftwareDistribution/Download/**/*" }
+  ],
+  "filters": {},
+  "requiresAdmin": true,
+  "enabledByDefault": true
+}

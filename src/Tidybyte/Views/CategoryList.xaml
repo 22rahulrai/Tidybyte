@@ -1,0 +1,278 @@
+<UserControl x:Class="Tidybyte.Views.CategoryList"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:Tidybyte.Views"
+             xmlns:ctl="clr-namespace:Tidybyte.Controls">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+        <v:GlyphKeyConverter x:Key="GlyphToGeom" />
+
+        <!-- Small folder button: opens the location in File Explorer -->
+        <Style x:Key="RevealButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="ToolTip" Value="Show in File Explorer" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bg" Width="30" Height="30" CornerRadius="7" Background="Transparent">
+                            <Path x:Name="icon" Data="{StaticResource GlyphFolder}" Stretch="Uniform"
+                                  Width="15" Height="15" StrokeThickness="1.6" StrokeLineJoin="Round"
+                                  Stroke="{DynamicResource FgMutedBrush}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="{DynamicResource BgHoverBrush}" />
+                                <Setter TargetName="icon" Property="Stroke" Value="{DynamicResource FgPrimaryBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="Pill" TargetType="Border">
+            <Setter Property="ctl:Capsule.On" Value="True" />
+            <Setter Property="Padding" Value="9,2,9,3" />
+            <Setter Property="Margin" Value="8,0,0,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="Chevron" TargetType="ToggleButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="ToolTip" Value="Show what's inside" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="bg" Width="30" Height="30" CornerRadius="7" Background="Transparent">
+                            <Path x:Name="chev" Data="M6 9l6 6 6-6" Stroke="{DynamicResource FgMutedBrush}"
+                                  StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round" Width="12" Height="12" Stretch="Uniform"
+                                  RenderTransformOrigin="0.5,0.5">
+                                <Path.RenderTransform>
+                                    <RotateTransform x:Name="rot" Angle="0" />
+                                </Path.RenderTransform>
+                            </Path>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="{DynamicResource BgHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="rot" Storyboard.TargetProperty="Angle"
+                                                             To="180" Duration="0:0:0.16" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="rot" Storyboard.TargetProperty="Angle"
+                                                             To="0" Duration="0:0:0.16" />
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel Margin="0,26,0,0" Visibility="{Binding HasAnyVisible, Converter={StaticResource BoolToVis}}">
+        <!-- Section heading -->
+        <Grid Margin="4,0,4,10">
+            <TextBlock Text="{Binding DisplayName}" FontSize="15" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding TotalText}" HorizontalAlignment="Right" Style="{StaticResource MutedText}"
+                       FontSize="14" Typography.NumeralAlignment="Tabular" />
+        </Grid>
+
+        <Border Style="{StaticResource Card}" Padding="4">
+            <ItemsControl ItemsSource="{Binding VisibleRows}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <!-- Row -->
+                            <Border CornerRadius="8" Padding="14,14,8,14">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="Transparent" />
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource BgElevatedBrush}" />
+                                            </Trigger>
+                                            <DataTrigger Binding="{Binding Expanded}" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource BgElevatedBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="36" />
+                                        <ColumnDefinition Width="54" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="120" />
+                                        <ColumnDefinition Width="40" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <CheckBox Grid.Column="0" IsChecked="{Binding Selected}" VerticalAlignment="Center"
+                                              ToolTip="Include in clean up"
+                                              Visibility="{Binding ShowCheckbox, Converter={StaticResource BoolToVis}}" />
+
+                                    <Border Grid.Column="1" Width="40" Height="40" CornerRadius="10"
+                                            HorizontalAlignment="Left" VerticalAlignment="Center"
+                                            Background="{DynamicResource BgElevatedBrush}">
+                                        <Path Data="{Binding GlyphKey, Converter={StaticResource GlyphToGeom}}"
+                                              Stroke="{DynamicResource FgPrimaryBrush}" StrokeThickness="1.6"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                              StrokeLineJoin="Round" Stretch="Uniform" Margin="10" />
+                                    </Border>
+
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,12,0">
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="15" />
+                                        <TextBlock Text="{Binding Description}" Style="{StaticResource MutedText}"
+                                                   FontSize="13" TextWrapping="Wrap" Margin="0,3,0,0" MaxWidth="640"
+                                                   HorizontalAlignment="Left" />
+                                        <Grid Margin="0,7,0,0"
+                                              Visibility="{Binding HasRunningNote, Converter={StaticResource BoolToVis}}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Path Data="{StaticResource GlyphAlert}" Width="14" Height="14"
+                                                  Stretch="Uniform" StrokeThickness="1.8" StrokeLineJoin="Round"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                  Stroke="{DynamicResource WarnBrush}" VerticalAlignment="Top"
+                                                  Margin="0,2,0,0" />
+                                            <TextBlock Grid.Column="1" Text="{Binding RunningNote}" FontSize="13"
+                                                       Margin="7,0,0,0" TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource WarnBrush}" />
+                                        </Grid>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border Style="{StaticResource Pill}" Background="{DynamicResource SafeDimBrush}"
+                                                Visibility="{Binding IsSafe, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock Text="Safe" FontSize="12" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource SafeBrush}" />
+                                        </Border>
+                                        <Border Style="{StaticResource Pill}" Background="{DynamicResource WarnDimBrush}"
+                                                Visibility="{Binding IsReview, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock Text="Your call" FontSize="12" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource WarnBrush}" />
+                                        </Border>
+                                        <Border Style="{StaticResource Pill}" Background="{DynamicResource WarnDimBrush}"
+                                                Visibility="{Binding RequiresAdmin, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock Text="Needs admin" FontSize="12" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource WarnBrush}" />
+                                        </Border>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="4" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                        <TextBlock Text="{Binding SizeText}" Style="{StaticResource SizeText}"
+                                                   FontSize="18" HorizontalAlignment="Right" />
+                                        <TextBlock Text="{Binding ItemsText}" Style="{StaticResource MutedText}"
+                                                   FontSize="12" HorizontalAlignment="Right" Margin="0,1,0,0"
+                                                   Typography.NumeralAlignment="Tabular" />
+                                    </StackPanel>
+
+                                    <ToggleButton Grid.Column="5" Style="{StaticResource Chevron}"
+                                                  IsChecked="{Binding Expanded}" HorizontalAlignment="Right"
+                                                  VerticalAlignment="Center"
+                                                  Visibility="{Binding CanExpand, Converter={StaticResource BoolToVis}}" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Drawer: per-app groups, or the largest files -->
+                            <Border Padding="104,4,14,12"
+                                    Visibility="{Binding Expanded, Converter={StaticResource BoolToVis}}">
+                                <StackPanel>
+                                    <!-- A setting, not files: its own button -->
+                                    <Grid Margin="0,4,0,4"
+                                          Visibility="{Binding HasButton, Converter={StaticResource BoolToVis}}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Button Content="{Binding ButtonLabel}" Padding="16,8" VerticalAlignment="Center"
+                                                Command="{Binding DataContext.RunButtonCommand, RelativeSource={RelativeSource AncestorType=v:ScanView}}"
+                                                CommandParameter="{Binding}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding ButtonNote}" Style="{StaticResource MutedText}"
+                                                   TextWrapping="Wrap" VerticalAlignment="Center" Margin="16,0,0,0" />
+                                    </Grid>
+                                    <ItemsControl ItemsSource="{Binding Subgroups}" Focusable="False"
+                                                  Visibility="{Binding HasMultipleSubgroups, Converter={StaticResource BoolToVis}}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,6">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="34" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="100" />
+                                                        <ColumnDefinition Width="44" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <CheckBox Grid.Column="0" IsChecked="{Binding Selected}"
+                                                              VerticalAlignment="Center" />
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" />
+                                                        <TextBlock Text="{Binding CountText}" Style="{StaticResource MutedText}"
+                                                                   FontSize="12" />
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="2" Text="{Binding SizeText}"
+                                                               Style="{StaticResource SizeText}" FontSize="14"
+                                                               VerticalAlignment="Center" TextAlignment="Right" />
+                                                    <Button Grid.Column="3" Style="{StaticResource RevealButton}"
+                                                            Command="{Binding RevealCommand}"
+                                                            Visibility="{Binding CanReveal, Converter={StaticResource BoolToVis}}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <StackPanel Visibility="{Binding HasSingleGroupOnly, Converter={StaticResource BoolToVis}}">
+                                        <TextBlock Style="{StaticResource MutedText}" Text="Largest files"
+                                                   Margin="0,4,0,6" />
+                                        <ItemsControl ItemsSource="{Binding TopItems}" Focusable="False">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,4">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="100" />
+                                                            <ColumnDefinition Width="44" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel Grid.Column="0">
+                                                            <TextBlock Text="{Binding DisplayPath}" FontSize="13"
+                                                                       TextTrimming="CharacterEllipsis" />
+                                                            <TextBlock Text="{Binding SubPath}" Style="{StaticResource MutedText}"
+                                                                       TextTrimming="CharacterEllipsis" FontSize="11" />
+                                                        </StackPanel>
+                                                        <TextBlock Grid.Column="1" Text="{Binding SizeText}"
+                                                                   Style="{StaticResource SizeText}" FontSize="13"
+                                                                   VerticalAlignment="Center" TextAlignment="Right" />
+                                                        <Button Grid.Column="2" Style="{StaticResource RevealButton}"
+                                                                Command="{Binding RevealCommand}"
+                                                                Visibility="{Binding CanReveal, Converter={StaticResource BoolToVis}}" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+    </StackPanel>
+</UserControl>

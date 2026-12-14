@@ -1,0 +1,149 @@
+<Window x:Class="Tidybyte.Views.AppShellView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="clr-namespace:Tidybyte.Views"
+        Style="{StaticResource {x:Type Window}}"
+        Title="Tidybyte" Height="800" Width="1200" MinWidth="980" MinHeight="640"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <v:TabVisibilityConverter x:Key="TabVisibility" />
+        <v:TabCheckedConverter x:Key="TabChecked" />
+        <v:StarConverter x:Key="Star" />
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+
+        <!-- A drive in the sidebar. Click scans it. Iris outline = part of the current scan. -->
+        <Style x:Key="DriveItem" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{DynamicResource FgPrimaryBrush}" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusRing}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="10" Padding="12,10" BorderThickness="1"
+                                Background="Transparent" BorderBrush="Transparent">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BgElevatedBrush}" />
+                            </Trigger>
+                            <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource BgElevatedBrush}" />
+                            </DataTrigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.6" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="248" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="{DynamicResource BgSurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="14,18,14,14">
+
+                <!-- Wordmark -->
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="10,0,0,22">
+                    <Image Source="{StaticResource LogoMark}" Width="28" Height="28" Margin="0,0,10,0"
+                           VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" />
+                    <TextBlock Text="tidybyte" FontFamily="{StaticResource DisplayFont}" FontSize="24"
+                               FontWeight="Bold" />
+                    <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentBrush}"
+                             VerticalAlignment="Bottom" Margin="3,0,0,7" />
+                </StackPanel>
+
+                <!-- Navigation -->
+                <StackPanel DockPanel.Dock="Top">
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="nav" Content="Cleanup"
+                                 Tag="{StaticResource GlyphBroom}"
+                                 IsChecked="{Binding CurrentTab, Converter={StaticResource TabChecked}, ConverterParameter=Scan}" />
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="nav" Content="Size explorer"
+                                 Tag="{StaticResource GlyphMap}"
+                                 IsChecked="{Binding CurrentTab, Converter={StaticResource TabChecked}, ConverterParameter=SizeExplorer}" />
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="nav" Content="Settings"
+                                 Tag="{StaticResource GlyphGear}"
+                                 IsChecked="{Binding CurrentTab, Converter={StaticResource TabChecked}, ConverterParameter=Settings}" />
+                </StackPanel>
+
+                <!-- Drives -->
+                <StackPanel Margin="0,26,0,16">
+                    <TextBlock Text="Drives" Margin="12,0,0,8" FontSize="13"
+                               Foreground="{DynamicResource FgMutedBrush}" />
+                    <ItemsControl ItemsSource="{Binding Scan.Drives}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource DriveItem}"
+                                        ToolTip="{Binding Letter, StringFormat=Scan drive {0}}"
+                                        Command="{Binding DataContext.ScanDriveCommand,
+                                                  RelativeSource={RelativeSource AncestorType=Window}}"
+                                        CommandParameter="{Binding}">
+                                    <StackPanel>
+                                        <Grid>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Path Data="{StaticResource GlyphDrive}" Width="15" Height="15"
+                                                      Stretch="Uniform" StrokeThickness="1.6"
+                                                      StrokeLineJoin="Round"
+                                                      Stroke="{DynamicResource FgMutedBrush}" />
+                                                <TextBlock Text="{Binding Letter}" FontWeight="SemiBold"
+                                                           Margin="8,0,0,0" />
+                                                <TextBlock Text="{Binding Label}" Margin="6,0,0,0"
+                                                           Style="{StaticResource MutedText}"
+                                                           VerticalAlignment="Center"
+                                                           TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <!-- Gauge: kept | can go (iris) | free -->
+                                        <Border CornerRadius="3" Height="6" Margin="0,9,0,7"
+                                                Background="{DynamicResource BgHoverBrush}" ClipToBounds="True">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="{Binding KeepWeight, Converter={StaticResource Star}}" />
+                                                    <ColumnDefinition Width="{Binding ReclaimWeight, Converter={StaticResource Star}}" />
+                                                    <ColumnDefinition Width="{Binding FreeWeight, Converter={StaticResource Star}}" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border Grid.Column="0" Background="{DynamicResource FgMutedBrush}" />
+                                                <Border Grid.Column="1" Background="{DynamicResource AccentBrush}" />
+                                            </Grid>
+                                        </Border>
+
+                                        <TextBlock Text="{Binding FreeText}" Style="{StaticResource MutedText}"
+                                                   FontSize="12" Typography.NumeralAlignment="Tabular" />
+                                        <TextBlock Text="{Binding ReclaimText}" FontSize="12" Margin="0,2,0,0"
+                                                   Foreground="{DynamicResource AccentBrush}"
+                                                   Typography.NumeralAlignment="Tabular"
+                                                   Visibility="{Binding HasReclaim, Converter={StaticResource BoolToVis}}" />
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <v:ScanView DataContext="{Binding Scan}"
+                        Visibility="{Binding DataContext.CurrentTab, RelativeSource={RelativeSource AncestorType=Window},
+                                             Converter={StaticResource TabVisibility}, ConverterParameter=Scan}" />
+            <v:SizeExplorerView DataContext="{Binding SizeExplorer}"
+                            Visibility="{Binding DataContext.CurrentTab, RelativeSource={RelativeSource AncestorType=Window},
+                                                 Converter={StaticResource TabVisibility}, ConverterParameter=SizeExplorer}" />
+            <v:SettingsView DataContext="{Binding Settings}"
+                            Visibility="{Binding DataContext.CurrentTab, RelativeSource={RelativeSource AncestorType=Window},
+                                                 Converter={StaticResource TabVisibility}, ConverterParameter=Settings}" />
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,16 @@
+{
+  "id": "crash-dumps",
+  "title": "Crash reports",
+  "description": "App crash dumps and Windows Error Reports.",
+  "glyph": "crash",
+  "category": "system",
+  "safety": "safe",
+  "action": "delete-files",
+  "paths": [
+    { "base": "env:LOCALAPPDATA", "glob": "CrashDumps/**/*" },
+    { "base": "env:LOCALAPPDATA", "glob": "Microsoft/Windows/WER/**/*" }
+  ],
+  "filters": {},
+  "requiresAdmin": false,
+  "enabledByDefault": true
+}

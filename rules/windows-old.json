@@ -1,0 +1,24 @@
+{
+  "id": "windows-old",
+  "title": "Previous Windows install",
+  "description": "Your previous Windows, kept after a big update so you can roll back. Windows removes it safely from its own Storage settings.",
+  "glyph": "old",
+  "category": "system",
+  "safety": "review",
+  "action": "open-settings",
+  "paths": [
+    {
+      "base": "drive:",
+      "glob": "Windows.old/**/*"
+    }
+  ],
+  "filters": {
+    "wholeFolder": true
+  },
+  "button": {
+    "label": "Open Storage settings",
+    "note": "Pick Temporary files, then Previous Windows installation(s). Rolling back stops working once it's gone."
+  },
+  "requiresAdmin": false,
+  "enabledByDefault": true
+}

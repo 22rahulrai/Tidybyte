@@ -1,0 +1,13 @@
+{
+  "id": "big-downloads",
+  "title": "Big downloads",
+  "description": "Files over 250 MB in Downloads you haven't touched for a month.",
+  "glyph": "download",
+  "category": "leftover",
+  "safety": "review",
+  "action": "delete-files",
+  "scanner": "big-downloads",
+  "filters": { "minAgeDays": 30 },
+  "requiresAdmin": false,
+  "enabledByDefault": false
+}

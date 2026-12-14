@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>Tidybyte</RootNamespace>
+    <AssemblyName>Tidybyte</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Rendered from Resources\LogoMark.xaml by tools\make-icon.ps1. Windows also uses it for the title bar and taskbar. -->
+    <ApplicationIcon>Assets\tidybyte.ico</ApplicationIcon>
+    <StartupObject>Tidybyte.Program</StartupObject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>CA1416</NoWarn>
+    <Version>0.1.0</Version>
+    <Product>Tidybyte</Product>
+    <Company>22rahulrai</Company>
+    <Authors>22rahulrai</Authors>
+    <Description>Windows disk cleaner.</Description>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>false</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.FileSystemGlobbing" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\rules\*.json" Link="rules\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,34 @@
+{
+  "id": "leftover-appdata",
+  "title": "Leftover AppData",
+  "description": "Folders that look like they belong to apps you uninstalled: not matched by anything in the Windows installed-apps list, untouched for 90+ days, and 50 MB or more.",
+  "glyph": "leftover",
+  "category": "leftover",
+  "safety": "review",
+  "action": "delete-files",
+  "scanner": "leftover-finder",
+  "filters": {
+    "minAgeDays": 90,
+    "skipNames": [
+      "Application Data", "Comms", "ConnectedDevicesPlatform", "CrashDumps", "D3DSCache",
+      "Downloaded Installations", "ElevatedDiagnostics", "History", "IsolatedStorage",
+      "Microsoft", "Microsoft Help", "Microsoft_Corporation", "MicrosoftEdge", "Package Cache",
+      "Packages", "PeerDistRepub", "PlaceholderTileLogoFolder", "Programs", "Publishers",
+      "SquirrelTemp", "Temp", "Temporary Internet Files", "VirtualStore", "Windows",
+
+      "AMD", "ATI", "Intel", "NVIDIA", "NVIDIA Corporation", "Realtek",
+
+      "go-build", "Java", "node-gyp", "npm", "npm-cache", "NuGet", "Oracle", "pip", "pnpm",
+      "pnpm-cache", "Python", "Sun", "uv", "Yarn",
+
+      "Adobe", "Battle.net", "BraveSoftware", "Chromium", "Code", "discord", "discordcanary",
+      "discordptb", "Electronic Arts", "EpicGamesLauncher", "GOG.com", "Google", "Mozilla",
+      "Opera Software", "Riot Games", "Slack", "Spotify", "Steam", "Ubisoft Game Launcher",
+      "Vivaldi",
+
+      "Clnr", "Tidybyte"
+    ]
+  },
+  "requiresAdmin": false,
+  "enabledByDefault": false
+}

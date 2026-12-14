@@ -1,0 +1,17 @@
+{
+  "id": "system-crash-dumps",
+  "title": "System crash dumps",
+  "description": "Minidump folder, MEMORY.DMP, and Windows Error Reports queued system-wide.",
+  "glyph": "crash",
+  "category": "system",
+  "safety": "safe",
+  "action": "delete-files",
+  "paths": [
+    { "base": "env:WINDIR",       "glob": "Minidump/**/*" },
+    { "base": "env:PROGRAMDATA",  "glob": "Microsoft/Windows/WER/ReportArchive/**/*" },
+    { "base": "env:PROGRAMDATA",  "glob": "Microsoft/Windows/WER/ReportQueue/**/*" }
+  ],
+  "filters": {},
+  "requiresAdmin": true,
+  "enabledByDefault": true
+}
