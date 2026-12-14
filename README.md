@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/22rahulrai/tidybyte/releases/latest"><b>Download for Windows</b></a>
+  <a href="https://github.com/22rahulrai/Tidybyte/releases/latest/download/Tidybyte-Setup-0.1.0.exe"><b>Download for Windows</b></a>
   &nbsp;·&nbsp; Windows 10 (2004+) and 11, 64-bit &nbsp;·&nbsp; MIT license
 </p>
 
@@ -25,17 +25,14 @@
 
 ## Download and install
 
-1. Go to the [latest release](https://github.com/22rahulrai/tidybyte/releases/latest).
-2. Download **`Tidybyte-Setup-<version>.exe`**.
-3. Run it. No .NET install is needed; everything is included.
+1. [Download Tidybyte-Setup.exe](https://github.com/22rahulrai/Tidybyte/releases/latest/download/Tidybyte-Setup-0.1.0.exe).
+2. Open the downloaded file, then click **Next**, **Install** and **Finish**.
 
-The installer is per-user, so it doesn't need admin rights.
+That's it. Tidybyte opens when setup finishes, and you'll find it in the Start menu. Nothing else to install, and no admin password needed.
 
-**"Windows protected your PC"?** Tidybyte isn't code-signed yet, so SmartScreen shows *Unknown publisher*. Click **More info → Run anyway**. To check your download is the real one, compare it with `SHA256SUMS.txt` on the release page:
+**Seeing "Windows protected your PC"?** Windows shows this for new apps it doesn't know yet. Click **More info**, then **Run anyway**.
 
-```powershell
-Get-FileHash .\Tidybyte-Setup-0.1.0.exe -Algorithm SHA256
-```
+To remove Tidybyte: **Settings → Apps → Installed apps → Tidybyte → Uninstall**.
 
 ## What it cleans
 

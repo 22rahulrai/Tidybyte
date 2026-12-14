@@ -50,7 +50,7 @@ First public release. Windows 10 (version 2004 or later) and Windows 11, 64-bit.
 
 ### Known limits
 
-- The exe is not code-signed yet, so Windows SmartScreen may show "Unknown publisher". Check the download against `SHA256SUMS.txt` on the release page.
+- Windows may show "Windows protected your PC" because Tidybyte is new. Click **More info**, then **Run anyway**.
 - Dark theme only.
 - After **Restart as admin** you need to scan again.
 
